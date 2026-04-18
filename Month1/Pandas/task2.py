@@ -20,7 +20,7 @@ df['avg']=df.groupby('student_id')['marks'].mean()
 top_idx = df.groupby("student_id")["marks"].idxmax()
 top_subjects = df.loc[top_idx, ["student_id", "subject", "marks"]]   #.loc(rows,columns)
 
-filter=df[df['avg']>75]
+filter=df.loc[df['avg']>75]
 print(filter)
 
 # 3. What is the difference between loc[] and iloc[] in Pandas? Explain with examples and when you would use each.
