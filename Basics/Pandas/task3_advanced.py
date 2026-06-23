@@ -37,6 +37,7 @@ dept_summary=new_employees.groupby('Dept').agg(
     avg_PerfScore = ('PerfScore', 'mean'),
     headcount= ('EmpID', 'count'),
 )
+new_employees['Dept_Salary_Mean']=new_employees.groupby('Dept')['Salary'].transform('mean')
 
 new_employees['salary_vs_dept_avg'] = (
     new_employees['Salary']
