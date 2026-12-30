@@ -11,4 +11,3 @@ if img is not None:
     cv2.imshow(img_line)
 else: 
     print('Image not found')
-    
