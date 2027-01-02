@@ -282,7 +282,6 @@ if submitted:
     try:
         # Apply the fitted preprocessing pipeline
         transformed_data = preprocessor.transform(input_data)
-
         
         st.write("Preprocessor features:",
          len(preprocessor.get_feature_names_out()))
