@@ -1,6 +1,7 @@
 streamlit
-tensorflow
+tensorflow==2.22.1
+numpy<2.6
 scikit-learn
 pandas
-numpy
 joblib
+dill

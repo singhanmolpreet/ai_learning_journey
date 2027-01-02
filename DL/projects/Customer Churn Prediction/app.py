@@ -10,7 +10,6 @@ from tensorflow import keras
 
 st.set_page_config(
     page_title="Customer Churn Predictor",
-    page_icon="📊",
     layout="wide"
 )
 
@@ -21,10 +20,15 @@ THRESHOLD = 0.4
 # Load Saved Models
 # -------------------------------
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
 @st.cache_resource
 def load_artifacts():
-    model = keras.models.load_model("churn_model.keras")
-    preprocessor = joblib.load("preprocessor.pkl")
+    model = keras.models.load_model(BASE_DIR / "churn_model.keras")
+    preprocessor = joblib.load(BASE_DIR / "preprocessor.pkl")
+
     return model, preprocessor
 
 
@@ -246,6 +250,7 @@ with st.form("customer_form"):
     )
 
 
+
 # -------------------------------
 # Prediction
 # -------------------------------
@@ -277,6 +282,10 @@ if submitted:
     try:
         # Apply the fitted preprocessing pipeline
         transformed_data = preprocessor.transform(input_data)
+
+        
+        st.write("Preprocessor features:",
+         len(preprocessor.get_feature_names_out()))
 
         # Convert DataFrame to NumPy if necessary
         transformed_data = np.asarray(
